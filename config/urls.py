@@ -1,7 +1,7 @@
 from django.contrib import admin
-from django.urls import path, inclube
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', inclube('estufa.urls'))
+    path('api/', include('estufa.urls'))
 ]

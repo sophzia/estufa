@@ -28,7 +28,7 @@ class LeituraViewSet(viewsets.ModelViewSet):
 
         agora = timezone.now()
 
-class AlertaView(viewsets.ModelViewSet):
+class AlertaViewSet(viewsets.ModelViewSet):
     queryset = Alerta.objects.all()
     serializer_class = AlertaSerializer
 
@@ -39,7 +39,7 @@ class AlertaView(viewsets.ModelViewSet):
         serializer = self.get_serializer(alertas, many="True")
         return Response(serializer.data)
     
-     @action(detail=False, methods= ['post'])
+    @action(detail=False, methods= ['post'])
     def marcar_lido(self,request,pk=None):
         """Marcar alerta lidos"""
         alerta = self.get_object()
